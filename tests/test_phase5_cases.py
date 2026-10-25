@@ -459,13 +459,17 @@ def test_t036_theme_choice_survives_to_report_downloads(env,
 # ---------------------------------------------------------------------------
 # C. Design-system markers (T037–T051)
 
+# Phase 6 (Glassy restyle) supersedes the Phase 5 palette markers
+# below: light bg is now the warm off-white #f2ede6, dark bg the
+# near-black #0b0f14, and text is charcoal #1f2937. The theme-layer
+# structure (explicit choice + OS fallback) is unchanged.
 def test_t037_site_css_root_light_vars(env):
-    assert ":root{--bg:#ffffff;" in SITE_CSS
-    assert "--text:#1a1a2e" in SITE_CSS
+    assert ":root{--bg:#f2ede6;" in SITE_CSS
+    assert "--text:#1f2937" in SITE_CSS
 
 
 def test_t038_site_css_dark_attr_block(env):
-    assert '[data-theme="dark"]{--bg:#0b1220;' in SITE_CSS
+    assert '[data-theme="dark"]{--bg:#0b0f14;' in SITE_CSS
 
 
 def test_t039_site_css_media_query_fallback(env):
@@ -474,8 +478,8 @@ def test_t039_site_css_media_query_fallback(env):
 
 
 def test_t040_report_css_has_all_theme_layers(env):
-    assert ":root{--bg:#ffffff;" in REPORT_CSS
-    assert '[data-theme="dark"]{--bg:#0b1220;' in REPORT_CSS
+    assert ":root{--bg:#f2ede6;" in REPORT_CSS
+    assert '[data-theme="dark"]{--bg:#0b0f14;' in REPORT_CSS
     assert "@media (prefers-color-scheme: dark)" in REPORT_CSS
     assert ':root:not([data-theme="light"])' in REPORT_CSS
 
@@ -559,12 +563,14 @@ def test_t050_report_css_tablewrap(env):
 
 
 def test_t051_diff_colours_come_from_variables(env):
-    assert ".del{background:var(--del-bg)" in REPORT_CSS
-    assert ".add{background:var(--add-bg)" in REPORT_CSS
-    assert ".mod{background:var(--mod-bg)" in REPORT_CSS
-    assert ".card{background:var(--surface)" in SITE_CSS
+    # Phase 6: diff blocks and cards are glass (translucent) versions
+    # of the same tints, with the same left-border meaning colours.
+    assert ".del{background:var(--glass-del)" in REPORT_CSS
+    assert ".add{background:var(--glass-add)" in REPORT_CSS
+    assert ".mod{background:var(--glass-mod)" in REPORT_CSS
+    assert ".card{background:var(--glass)" in SITE_CSS
     assert "mark.risk{background:var(--mark-risk)" in REPORT_CSS
-    assert ".score{background:var(--score-bg)" in REPORT_CSS
+    assert ".score{background:var(--glass)" in REPORT_CSS
 
 
 # ---------------------------------------------------------------------------
