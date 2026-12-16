@@ -1,5 +1,8 @@
 # secdiff
 
+**Live version: [secdiff.onrender.com](https://secdiff.onrender.com)** —
+try it in the browser, no install needed.
+
 **`git diff` for SEC filings.** Give it a ticker; it fetches the company's
 latest 10-K from SEC EDGAR, fetches the prior 10-K, and shows you exactly
 what changed — **words and numbers** — with deleted language first, because
@@ -8,11 +11,6 @@ what a company *stops saying* is often the story.
 Free, open-source (MIT), local, no account, no API key. The commercial
 versions of this job exist (filing "redline" / "blackline" tools inside
 paid terminals); a free open-source one did not — so here it is.
-
-> ⚠️ **Name note:** `secdiff` is a **working title**. Its GitHub-org,
-> domain and trademark availability were **not** cleared during research —
-> run those checks before any public launch. (The name "Filing Delta" is
-> already taken by a paid service; do not use it.)
 
 ## Install
 
@@ -335,6 +333,10 @@ placeholder identities.
   section (confidence: low) instead of reporting an empty diff.
 - The demo filings are a frozen snapshot from 2026-10-17; live runs
   always fetch the current latest filings.
+- **Name note:** `secdiff` is a **working title**. Its GitHub-org,
+  domain and trademark availability were **not** cleared during research —
+  run those checks before any public launch. (The name "Filing Delta" is
+  already taken by a paid service; do not use it.)
 
 ## What secdiff is not
 
@@ -352,9 +354,14 @@ python -m venv .venv && .venv/bin/pip install -e . pytest
 .venv/bin/python -m pytest     # offline tests: diff, sections, XBRL, shortcuts
 ```
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, pull-request rules and
+the EDGAR fair-access requirements. Security reports: see
+[SECURITY.md](SECURITY.md). Release history: [CHANGELOG.md](CHANGELOG.md).
+
 ## Licence
 
 MIT. Filing data: SEC EDGAR (public filings).
 
 *Pre-launch checklist reminder: clear the `secdiff` name (GitHub org,
-domain, trademark) before publishing — see the note at the top.*
+domain, trademark) before publishing — see the name note under
+Limitations above.*

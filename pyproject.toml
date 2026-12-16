@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "secdiff"
-version = "0.1.0"
+version = "1.0.1"
 description = "git diff for SEC filings: compare a company's latest 10-K against its prior 10-K — words and XBRL numbers, deletions first."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "secdiff contributors" }]
+authors = [{ name = "Aftab Shaikh" }]
 keywords = ["sec", "edgar", "10-k", "filings", "diff", "xbrl", "finance"]
 classifiers = [
     "License :: OSI Approved :: MIT License",
@@ -27,7 +27,8 @@ secdiff = "secdiff.cli:main"
 secdiff-web = "secdiff.web:main"
 
 [project.urls]
-Homepage = "https://www.sec.gov/edgar"  # placeholder until the project repo is published
+Homepage = "https://secdiff.onrender.com"
+Repository = "https://github.com/altafchikode09/secdiff"
 
 [tool.setuptools.packages.find]
 where = ["src"]
